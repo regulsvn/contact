@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RegulsVN</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta name="description" content="Vũ trụncủa Reguls,Sleep💤and Chill." />
+<link rel="icon" href="avt.jpg" />
+<style>
+/* ---------------------- Nền vũ trụ (giữ nguyên) ---------------------- */
+body { margin:0; padding:0; text-align:center; overflow-x:hidden; font-family: Arial, sans-serif; color:white; background:black; height:100vh; position:relative; }
+.nebula-layer { position:fixed; inset:0; background:url('181365.jpg') no-repeat center/cover; z-index:-3; animation: moveNebula 100s linear infinite; opacity:.5; }
+@keyframes moveNebula { 0%{background-position:0% 0%;} 50%{background-position:100% 50%;} 100%{background-position:0% 0%;} }
+
+/* ---------------------- Avatar + viền sáng nâng cấp ---------------------- */
+.avatar-wrap { position:relative; display:inline-block; margin-top:50px; }
+.avatar { width:220px; height:220px; border-radius:50%; border:4px solid #fff; box-shadow:0 0 25px #fff; transition: transform .4s, box-shadow .4s; object-fit:cover; position:relative; z-index:1; }
+.avatar:hover { transform: scale(1.15) rotate(5deg); box-shadow:0 0 50px #fff; }
+/* Vòng sáng động quanh avatar */
+.avatar-ring { position:absolute; inset:-14px; border-radius:50%; filter: blur(10px); z-index:0; background: conic-gradient(from 0deg, #ff6f61, #ff9472, #6fc1ff, #ff6fc1, #ff6f61); animation: spinRing 6s linear infinite; opacity:.9; }
+@keyframes spinRing { to { transform: rotate(360deg); } }
+
+/* ---------------------- Chữ 7 màu (giữ nguyên) ---------------------- */
+@keyframes rainbow {0%{color:#ff0000;}14%{color:#ff7f00;}28%{color:#ffff00;}42%{color:#00ff00;}57%{color:#0000ff;}71%{color:#4b0082;}85%{color:#8b00ff;}100%{color:#ff0000;}}
+h1 { margin-top:20px; font-size:clamp(2.4rem, 6vw, 3.5em); text-shadow:0 0 15px rgba(255,255,255,.9); animation: rainbow 3s linear infinite; }
+
+/* ---------------------- Slogan + nút subscribe ---------------------- */
+p.slogan { font-size:1.2em; text-shadow:2px 2px 5px rgba(0,0,0,.7); margin-bottom:20px; }
+#subscribeBtn { padding:10px 24px; border:none; border-radius:30px; background:#ff6f61; color:white; font-weight:bold; cursor:pointer; box-shadow:0 8px 20px rgba(255,111,97,.35); transition:.25s; }
+#subscribeBtn:hover { transform: translateY(-3px); }
+
+/* ---------------------- Links mạng xã hội (giữ nguyên) ---------------------- */
+.links a { display:block; margin:15px auto; padding:15px 30px; width:250px; text-decoration:none; color:white; font-weight:bold; border-radius:30px; background: linear-gradient(45deg,#ff6f61,#ff9472,#6fc1ff,#ff6fc1); background-size:400% 400%; animation: gradientBG 6s ease infinite; transition:.4s; }
+.links a i { display:inline-block; margin-right:10px; transition: transform .3s; }
+.links a:hover { transform:translateY(-6px); }
+.links a:hover i { transform:rotate(-20deg) scale(1.3); }
+@keyframes gradientBG {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* ---------------------- Footer (giữ nguyên) ---------------------- */
+.footer-text { margin:40px 0 60px 0; font-size:1.1em; text-shadow:1px 1px 3px rgba(0,0,0,.7); }
+
+/* ---------------------- Popup Email (giữ nguyên + nút) ---------------------- */
+.subscribe-popup { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); background: rgba(0,0,0,.9); padding:30px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.5); z-index:1000; color:white; width:min(90vw, 420px); text-align:left; }
+.subscribe-popup input[type="email"] { padding:10px; width:65%; border-radius:20px; border:1px solid #ccc; background:transparent; color:#fff; }
+.subscribe-popup button { padding:10px 16px; border:none; border-radius:20px; background:#ff6f61; color:white; cursor:pointer; margin-left:10px; }
+.subscribe-popup button:hover { background:#ff4a3d; }
+.close-btn { position:absolute; top:10px; right:15px; cursor:pointer; font-size:1.2em; }
+
+/* ---------------------- Nút nhạc nâng cấp ---------------------- */
+#musicBtn { position:fixed; top:20px; right:20px; background:#050406; color:white; border:none; width:56px; height:56px; border-radius:50%; cursor:pointer; z-index:1000; font-size:1.2em; display:grid; place-items:center; box-shadow:0 10px 24px rgba(0,0,0,.5); transition:.3s; }
+#musicBtn:hover { background:#12100f; transform:scale(1.08); }
+#musicBtn.playing { box-shadow:0 0 0 0 rgba(111,193,255,.8); animation:pulse 1.4s ease-out infinite; }
+@keyframes pulse { to{ box-shadow:0 0 0 22px rgba(111,193,255,0); } }
+/* Vòng sáng theo nhịp nhạc */
+#musicAura { position:fixed; top:20px; right:20px; width:56px; height:56px; border-radius:50%; pointer-events:none; z-index:999; filter: blur(10px); opacity:.0; transition:.2s; background: radial-gradient(circle, rgba(111,193,255,.9), rgba(255,111,193,.6) 60%, transparent 70%); }
+
+/* ---------------------- Sao rơi + sao băng (giữ nguyên) ---------------------- */
+.star { position:absolute; width:2px; height:2px; background:white; border-radius:50%; opacity:.8; animation: starFall linear infinite; }
+@keyframes starFall { 0%{ transform:translateY(0);} 100%{ transform:translateY(110vh);} }
+.shootingStar { position:absolute; width:2px; height:2px; background:white; border-radius:50%; opacity:.9; transform: rotate(-45deg); box-shadow: 0 0 6px white; animation: shoot 1s linear forwards; }
+@keyframes shoot { 0%{transform:translate(0,0) rotate(-45deg); opacity:1;} 100%{transform:translate(100vw,50vh) rotate(-45deg); opacity:0;} }
+
+/* ---------------------- Hộp thoại tự giới thiệu ---------------------- */
+#welcome { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:1200; }
+#welcome .box { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:min(92vw,520px); background:rgba(10,10,14,.95); border-radius:22px; padding:24px 20px; box-shadow:0 12px 40px rgba(0,0,0,.6); text-align:left; }
+#welcome h3 { margin:0 0 8px; }
+#welcome p { margin:0 0 16px; line-height:1.55; opacity:.95; }
+#welcome .actions { display:flex; gap:10px; justify-content:flex-end; }
+.wbtn { padding:10px 16px; border:none; border-radius:12px; cursor:pointer; font-weight:600; }
+.wbtn.primary { background:#6fc1ff; color:#00111a; }
+.wbtn.ghost { background:transparent; border:1px solid #444; color:#ddd; }
+
+/* ---------------------- Tương tác: Sparkle click + trail chuột ---------------------- */
+.spark { position:fixed; width:6px; height:6px; border-radius:50%; background: radial-gradient(circle, #fff, rgba(255,255,255,.1)); pointer-events:none; animation: sparkFade .6s ease-out forwards; filter:drop-shadow(0 0 10px #fff); }
+@keyframes sparkFade { to { transform: translateY(-20px) scale(0); opacity:0; } }
+.trail { position:fixed; width:8px; height:8px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,.0)); pointer-events:none; opacity:.9; animation: trailFade .5s ease-out forwards; filter: blur(1px); }
+@keyframes trailFade { to { transform: translateY(12px) scale(.2); opacity:0; } }
+
+/* ---------------------- "Bức thư từ Reguls" khi click avatar ---------------------- */
+#note { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:1300; }
+#note .paper { position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); width:min(90vw,500px); background:#0c0f14; border:1px solid rgba(255,255,255,.08); border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.6); padding:20px; text-align:left; }
+#note h4 { margin:0 0 8px; }
+#note .close-note { position:absolute; top:10px; right:12px; font-size:1.2rem; cursor:pointer; }
+#note p { line-height:1.6; opacity:.95; }
+
+/* ---------------------- Quote ngẫu nhiên nổi nhẹ ---------------------- */
+#quote { margin-top:10px; font-size:1rem; opacity:.9; }
+
+</style>
+</head>
+<body>
+  <!-- Nebula layer (giữ nguyên) -->
+  <div class="nebula-layer"></div>
+
+  <!-- Welcome (tự giới thiệu lần đầu) -->
+  <div id="welcome">
+    <div class="box">
+      <h3>Xin chào, tôi là Reguls 🐧</h3>
+      <p>Chào mừng bạn đến với góc vũ trụ chill. Ở đây có nhạc, sao băng và mấy điều nho nhỏ thú vị ✨. Bật nhạc lên thử nhé!</p>
+      <div class="actions">
+        <button class="wbtn ghost" id="welcomeLater">Để sau</button>
+        <button class="wbtn primary" id="welcomeGo">Vào thôi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aura nhịp nhạc quanh nút -->
+  <div id="musicAura"></div>
+
+  <!-- Header avatar + ring -->
+  <div class="avatar-wrap" id="avatarWrap">
+    <div class="avatar-ring" aria-hidden="true"></div>
+    <img src="avt.jpg" alt="Avatar" class="avatar" id="avatar">
+  </div>
+
+  <h1>Reguls!</h1>
+  <p class="slogan">Sleep💤</p>
+  <div id="quote">"70% một ngày là ngủ."</div>
+
+  <!-- Subscribe (giữ nguyên + thêm nút) -->
+  <div style="margin:18px 0 28px;">
+    <button id="subscribeBtn">Đăng ký nhận tin 💌</button>
+  </div>
+
+  <!-- Container mạng xã hội động (giữ nguyên) -->
+  <div class="links" id="socialLinks"></div>
+
+  <!-- Music -->
+  <button id="musicBtn" title="Bật/Tắt nhạc" aria-label="Music">🔊</button>
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Footer (giữ nguyên) -->
+  <div class="footer-text">
+    Email: regulsvncontact@gmail.com <br>
+    Cảm ơn bạn đã ghé thăm! ❤️.
+  </div>
+
+  <!-- Popup Email (giữ nguyên) -->
+  <div class="subscribe-popup" id="popup">
+    <span class="close-btn" id="closePopup">&times;</span>
+    <h3>Nhập email của bạn</h3>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input type="email" id="emailInput" placeholder="Email của bạn">
+      <button id="sendEmail">Gửi</button>
+    </div>
+  </div>
+
+  <!-- "Bức thư từ Reguls" -->
+  <div id="note">
+    <div class="paper">
+      <span class="close-note" id="closeNote">✖</span>
+      <h4>Thư nhỏ từ Reguls</h4>
+      <p>Hey, cảm ơn đã ghé vũ trụ của tớ. Nhớ giữ nhịp sống thong thả, nhưng đừng ngừng sáng tạo nha. Cùng cố gắng nào 🖤</p>
+    </div>
+  </div>
+
+<script>
+  /* ---------------------- Sao rơi (giữ nguyên) ---------------------- */
+  for(let i=0;i<120;i++){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=Math.random()*100+'vw';
+    star.style.top=-Math.random()*100+'vh';
+    const s=(Math.random()*3+1)+'px';
+    star.style.width=s; star.style.height=s;
+    star.style.animationDuration=(Math.random()*15+5)+'s';
+    star.style.opacity=Math.random();
+    document.body.appendChild(star);
+  }
+
+  /* ---------------------- Sao băng ngẫu nhiên (giữ nguyên) ---------------------- */
+  function createShootingStar(){
+    const s=document.createElement('div');
+    s.className='shootingStar';
+    s.style.left=Math.random()*80+'vw';
+    s.style.top=Math.random()*50+'vh';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  }
+  setInterval(createShootingStar, 3000);
+
+  /* ---------------------- Popup email (giữ nguyên + nút) ---------------------- */
+  const popup=document.getElementById('popup');
+  document.getElementById('subscribeBtn').addEventListener('click',()=>{ popup.style.display='block'; });
+  document.getElementById('closePopup').addEventListener('click',()=>{ popup.style.display='none'; });
+  document.getElementById('sendEmail').addEventListener('click',()=>{
+    const val = (document.getElementById('emailInput').value||'').trim();
+    if(!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { alert('Email chưa hợp lệ nha!'); return; }
+    alert('Đã nhận email: '+val+' \nCảm ơn bạn đã đăng ký!');
+    popup.style.display='none';
+  });
+
+  /* ---------------------- Hộp thoại tự giới thiệu (lần đầu) ---------------------- */
+  const welcome=document.getElementById('welcome');
+  const WELCOME_KEY='reguls_seen_welcome_v1';
+  if(!localStorage.getItem(WELCOME_KEY)){
+    welcome.style.display='block';
+  }
+  document.getElementById('welcomeGo').onclick=()=>{ localStorage.setItem(WELCOME_KEY,'1'); welcome.style.display='none'; };
+  document.getElementById('welcomeLater').onclick=()=>{ welcome.style.display='none'; };
+
+  /* ---------------------- Nút nhạc + hiệu ứng âm nhạc ---------------------- */
+  const musicBtn=document.getElementById('musicBtn');
+  const bgMusic=document.getElementById('bgMusic');
+  const aura=document.getElementById('musicAura');
+  let musicPlaying=false;
+  let ctx, analyser, srcNode, dataArray, rafId;
+
+  // Khôi phục trạng thái nhạc
+  const MUSIC_KEY='reguls_music_on';
+  const startIfSaved = () => {
+    if(localStorage.getItem(MUSIC_KEY)==='1') { toggleMusic(true); }
+  };
+
+  function setupAudioViz(){
+    if(ctx) return; // đã setup
+    try{
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      analyser=ctx.createAnalyser();
+      analyser.fftSize=256;
+      dataArray=new Uint8Array(analyser.frequencyBinCount);
+      srcNode=ctx.createMediaElementSource(bgMusic);
+      srcNode.connect(analyser);
+      analyser.connect(ctx.destination);
+    }catch(e){ console.warn('AudioContext error:', e); }
+  }
+
+  function animateAura(){
+    if(!musicPlaying || !analyser) { aura.style.opacity=0; return; }
+    analyser.getByteFrequencyData(dataArray);
+    // Lấy năng lượng dải mid
+    let sum=0; for(let i=4;i<32;i++) sum+=dataArray[i];
+    const level = Math.min(1, (sum/ (28*255)) * 1.4);
+    aura.style.opacity = level;
+    aura.style.transform = `scale(${1 + level*0.8})`;
+    rafId = requestAnimationFrame(animateAura);
+  }
+
+  function toggleMusic(forceOn){
+    if(forceOn===true || (!musicPlaying)){
+      setupAudioViz();
+      bgMusic.play();
+      musicPlaying=true; musicBtn.classList.add('playing'); musicBtn.textContent='🔇';
+      localStorage.setItem(MUSIC_KEY,'1');
+      cancelAnimationFrame(rafId); animateAura();
+    } else {
+      bgMusic.pause();
+      musicPlaying=false; musicBtn.classList.remove('playing'); musicBtn.textContent='🔊';
+      localStorage.setItem(MUSIC_KEY,'0');
+      cancelAnimationFrame(rafId); aura.style.opacity=0; aura.style.transform='scale(1)';
+    }
+  }
+  musicBtn.onclick=()=> toggleMusic();
+  // Tự khôi phục nếu trước đó đang bật
+  document.addEventListener('DOMContentLoaded', startIfSaved);
+
+  /* ---------------------- Hiệu ứng tương tác: trail & sparkle ---------------------- */
+  let lastTrail = 0;
+  window.addEventListener('mousemove', (e)=>{
+    const now = performance.now();
+    if(now - lastTrail < 18) return; // tiết kiệm
+    lastTrail = now;
+    const t=document.createElement('div');
+    t.className='trail';
+    t.style.left=(e.clientX-4)+'px';
+    t.style.top=(e.clientY-4)+'px';
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(), 600);
+  }, {passive:true});
+
+  window.addEventListener('click', (e)=>{
+    for(let i=0;i<12;i++){
+      const s=document.createElement('div');
+      s.className='spark';
+      const ang=Math.random()*Math.PI*2; const r= (Math.random()*18)+6;
+      s.style.left=(e.clientX + Math.cos(ang)*r)+'px';
+      s.style.top=(e.clientY + Math.sin(ang)*r)+'px';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 650);
+    }
+  });
+
+  /* ---------------------- "Bức thư từ Reguls" (click avatar) ---------------------- */
+  const note = document.getElementById('note');
+  document.getElementById('avatarWrap').addEventListener('click', ()=>{ note.style.display='block'; });
+  document.getElementById('closeNote').addEventListener('click', ()=>{ note.style.display='none'; });
+  note.addEventListener('click', (e)=>{ if(e.target===note) note.style.display='none'; });
+
+  /* ---------------------- Quote ngẫu nhiên (mục 4) ---------------------- */
+  const quotes=[
+    'Lười nhưng sáng tạo là một phong cách sống.',
+    'Mỗi ngày một bước nhỏ, vẫn là tiến về phía trước.',
+    'Giữ nhịp nhẹ nhàng, nhưng đừng tắt ngọn lửa.',
+    'Đêm dài cho những ý tưởng toả sáng.'
+  ];
+  const qEl=document.getElementById('quote');
+  qEl.textContent='"'+ quotes[Math.floor(Math.random()*quotes.length)] +'"';
+
+  /* ---------------------- Link mạng xã hội động (giữ nguyên) ---------------------- */
+  const socialMedia = [
+    {name: 'YouTube', url: 'https://youtube.com/@reguls_001?si=mIDplQlFWMXpUN5M', icon: 'fab fa-youtube'},
+    {name: 'Instagram', url: 'https://www.instagram.com/regulsvn', icon: 'fab fa-instagram'},
+    {name: 'TikTok', url: 'https://www.tiktok.com/@sueei_h258?_t=ZS-8zr38XwqOwr&_r=1', icon: 'fab fa-tiktok'},
+    {name: 'Facebook', url: 'https://www.facebook.com/share/17JicxEp58/', icon: 'fab fa-facebook'}
+  ];
+  const container = document.getElementById('socialLinks');
+  socialMedia.forEach(site => {
+    const a = document.createElement('a');
+    a.href = site.url; a.target = '_blank';
+    a.innerHTML = `<i class="${site.icon}"></i> ${site.name}`;
+    container.appendChild(a);
+  });
+</script>
+</body>
+</html>
